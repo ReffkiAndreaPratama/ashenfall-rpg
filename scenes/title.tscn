@@ -72,7 +72,7 @@ offset_right = 440.0
 offset_bottom = 112.0
 theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 36
-theme_override_colors/font_color = Color(0.16, 0.11, 0.07, 1)
+theme_override_colors/font_color = Color(0xff, 0x6b, 0x6b, 1)  # Neobrutalism red
 text = "ASHENFALL"
 
 [node name="Sub" type="Label" parent="."]
@@ -83,7 +83,7 @@ offset_right = 440.0
 offset_bottom = 150.0
 theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 8
-theme_override_colors/font_color = Color(0.28, 0.2, 0.12, 1)
+theme_override_colors/font_color = Color(0xff, 0x6b, 0x6b, 1)  # Neobrutalism red
 text = "A Pixel Action RPG Adventure"
 
 [node name="MenuPanel" type="TextureRect" parent="."]
@@ -107,14 +107,14 @@ theme_override_constants/separation = 8
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 9
-theme_override_colors/font_color = Color(0.2, 0.14, 0.1, 1)
+theme_override_colors/font_color = Color(0xff, 0x6b, 0x6b, 1)  # Neobrutalism red
 text = "MAIN MENU"
 
 [node name="Best" type="Label" parent="Panel"]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 7
-theme_override_colors/font_color = Color(0.25, 0.18, 0.12, 1)
+theme_override_colors/font_color = Color(0xff, 0x6b, 0x6b, 1)  # Neobrutalism red
 text = "Best time: -"
 
 [node name="Continue" type="Button" parent="Panel"]
@@ -151,7 +151,7 @@ text = "KELUAR"
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 6
-theme_override_colors/font_color = Color(0.25, 0.18, 0.12, 1)
+theme_override_colors/font_color = Color(0xff, 0x6b, 0x6b, 1)  # Neobrutalism red
 text = "Enter/Spasi: pilih | Esc: kembali"
 horizontal_alignment = 0
 
@@ -177,7 +177,7 @@ theme_override_constants/separation = 10
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 9
-theme_override_colors/font_color = Color(0.2,0.14,0.1,1)
+theme_override_colors/font_color = Color(0xff, 0x6b, 0x6b, 1)  # Neobrutalism red
 text = "PENGATURAN"
 
 [node name="MuteBtn" type="Button" parent="SettingsPanel/SettingsBox"]
@@ -206,7 +206,7 @@ offset_right = 790.0
 offset_bottom = 474.0
 theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 6
-theme_override_colors/font_color = Color(0.92, 0.92, 0.92, 0.8)
+theme_override_colors/font_color = Color(0xff, 0x6b, 0x6b, 0.8)  # Neobrutalism red accent
 text = "Aset publik CC0: Kenney Tiny Dungeon/Town/UI � Godot 4"
 horizontal_alignment = 2
 
@@ -228,6 +228,6 @@ offset_right = 340.0
 offset_bottom = 240.0
 theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 7
-theme_override_colors/font_color = Color(0.2,0.14,0.1,1)
+theme_override_colors/font_color = Color(0xff, 0x6b, 0x6b, 1)  # Neobrutalism red
 text = "KONTROL\n\nWASD / Arrow : Gerak\nSpasi / J : Serang\nShift : Dash\nK : Skill Area\nE : Interaksi / Shop (dekat Elder)\nI / Tab : Inventori / Jurnal\nH : Pakai Potion\nEsc : Pause\nF5 : Simpan\nR : Restart\n\nEsc untuk kembali"
 autowrap_mode = 2

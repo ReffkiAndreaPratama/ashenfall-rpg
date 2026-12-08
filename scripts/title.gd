@@ -55,9 +55,15 @@ func _refresh_labels() -> void:
 
 func _style_menu() -> void:
 	for b in [continue_btn, start_btn, settings_btn, quit_btn, mute_btn, fullscreen_btn, back_btn]:
-		b.add_theme_color_override("font_color", Color(0.15,0.1,0.07))
-		b.add_theme_color_override("font_hover_color", Color(0.02,0.02,0.02))
-		b.add_theme_color_override("font_pressed_color", Color(0.2,0.12,0.08))
+		b.add_theme_color_override("font_color", Color(0xff, 0x6b, 0x6b))  # Neobrutalism red
+		b.add_theme_color_override("font_hover_color", Color(0xff, 0x8c, 0x8c))  # hover red
+		b.add_theme_color_override("font_pressed_color", Color(0xe6, 0x5c, 0x5c))  # pressed darker red
+		b.add_theme_color_override("bg_color", Color(0x1a, 0x1a, 0x1a))  # dark background
+		b.add_theme_color_override("bg_hover_color", Color(0x2a, 0x2a, 0x2a))  # hover darker
+		b.add_theme_color_override("bg_pressed_color", Color(0x3a, 0x3a, 0x3a))  # pressed even darker
+		b.border_color_color = Color(0xff, 0x6b, 0x6b)  # red border
+		b.border_size = 2
+		b.corner_radius = 15
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 
 func _spawn_hero_art() -> void:

@@ -93,15 +93,13 @@ var castle_gate := Vector2(2200, 900)
 func _style_panel(panel: Panel) -> void:
 	if panel == null:
 		return
-	var tex_path := "res://assets/kenney_ui_rpg/PNG/panel_beige.png"
-	if not ResourceLoader.exists(tex_path):
-		return
-	var sb := StyleBoxTexture.new()
-	sb.texture = load(tex_path)
-	sb.texture_margin_left = 8
-	sb.texture_margin_right = 8
-	sb.texture_margin_top = 8
-	sb.texture_margin_bottom = 8
+	# Neobrutalism panel with red accent border
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0x1a, 0x1a, 0x1a)  # dark background
+	sb.overlay_color = Color(0xff, 0x6b, 0x6b, 0.1)  # red tint
+	sb.border_color = Color(0xff, 0x6b, 0x6b)  # red border
+	sb.border_size = 2
+	sb.corner_radius = 20
 	panel.add_theme_stylebox_override("panel", sb)
 
 func _apply_modern_ui() -> void:
@@ -111,11 +109,11 @@ func _apply_modern_ui() -> void:
 	_style_panel(quest_panel)
 	var mm := get_node_or_null("UI/MiniMap") as Panel
 	_style_panel(mm)
-	# tint labels for readability
+	# tint labels for readability with Neobrutalism red accent
 	for lbl in [dialog_label, status_label, hint_label, cutscene_speaker, cutscene_text, minimap_label, quest_label, shop_info]:
 		if lbl:
-			lbl.add_theme_color_override("font_color", Color(0.15,0.12,0.1))
-			lbl.add_theme_color_override("font_outline_color", Color(1,1,1,0.4))
+			lbl.add_theme_color_override("font_color", Color(0xff, 0x6b, 0x6b))  # red text
+			lbl.add_theme_color_override("font_outline_color", Color(0x1a, 0x1a, 0x1a, 0.8))  # dark outline
 			lbl.add_theme_constant_override("outline_size", 1)
 
 func _save_run_state() -> void:
