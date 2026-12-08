@@ -1,0 +1,308 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="Texture2D" path="res://assets/kenney_tiny_dungeon/Tiles/tile_0096.png" id="2_icon"]
+[ext_resource type="FontFile" path="res://assets/ui/PixelRpgFont.ttf" id="3_font"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_main")
+
+[node name="Background" type="ColorRect" parent="."]
+offset_right = 800.0
+offset_bottom = 480.0
+color = Color(0.12, 0.14, 0.12, 1)
+
+[node name="Ground" type="ColorRect" parent="."]
+offset_left = 30.0
+offset_top = 60.0
+offset_right = 770.0
+offset_bottom = 440.0
+color = Color(0.18, 0.22, 0.16, 1)
+
+[node name="Door" type="ColorRect" parent="."]
+offset_left = 700.0
+offset_top = 210.0
+offset_right = 740.0
+offset_bottom = 270.0
+color = Color(0.35, 0.2, 0.1, 1)
+
+[node name="DoorLabel" type="Label" parent="Door"]
+offset_left = -10.0
+offset_top = -18.0
+offset_right = 50.0
+offset_bottom = 0.0
+theme_override_font_sizes/font_size = 8
+text = "DUNGEON"
+
+[node name="MapRoot" type="Node2D" parent="."]
+
+[node name="Pickups" type="Node2D" parent="."]
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(400, 240)
+position_smoothing_enabled = true
+position_smoothing_speed = 6.0
+
+[node name="Player" type="Sprite2D" parent="."]
+position = Vector2(400, 260)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("2_icon")
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Title" type="Label" parent="UI"]
+offset_left = 16.0
+offset_top = 8.0
+offset_right = 400.0
+offset_bottom = 30.0
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 16
+text = "ASHENFALL"
+
+[node name="Objective" type="Label" parent="UI"]
+offset_left = 16.0
+offset_top = 34.0
+offset_right = 784.0
+offset_bottom = 54.0
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 8
+text = "Objective"
+
+[node name="HP" type="Label" parent="UI"]
+offset_left = 16.0
+offset_top = 448.0
+offset_right = 160.0
+offset_bottom = 468.0
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 8
+text = "HP: 5/5"
+
+[node name="Coins" type="Label" parent="UI"]
+offset_left = 160.0
+offset_top = 448.0
+offset_right = 300.0
+offset_bottom = 468.0
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 8
+text = "Koin: 0"
+
+[node name="Hint" type="Label" parent="UI"]
+offset_left = 16.0
+offset_top = 464.0
+offset_right = 784.0
+offset_bottom = 484.0
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 8
+text = "WASD: gerak | Spasi: serang"
+
+[node name="Status" type="Label" parent="UI"]
+offset_left = 200.0
+offset_top = 220.0
+offset_right = 600.0
+offset_bottom = 250.0
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+text = ""
+
+[node name="BossHP" type="Label" parent="UI"]
+offset_left = 520.0
+offset_top = 448.0
+offset_right = 784.0
+offset_bottom = 468.0
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 8
+horizontal_alignment = 2
+text = ""
+
+
+[node name="WeaponSprite" type="Sprite2D" parent="Player"]
+position = Vector2(10, 2)
+scale = Vector2(0.8, 0.8)
+[node name="NPC" type="Sprite2D" parent="."]
+position = Vector2(220, 260)
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("2_icon")
+modulate = Color(0.7, 1.0, 0.8, 1)
+
+[node name="NPCLabel" type="Label" parent="NPC"]
+offset_left = -30.0
+offset_top = -28.0
+offset_right = 30.0
+offset_bottom = -14.0
+theme_override_font_sizes/font_size = 8
+text = "Elder"
+horizontal_alignment = 1
+
+[node name="Dialog" type="Label" parent="UI"]
+offset_left = 120.0
+offset_top = 400.0
+offset_right = 680.0
+offset_bottom = 440.0
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 8
+horizontal_alignment = 1
+autowrap_mode = 2
+text = ""
+
+[node name="ShopPanel" type="Panel" parent="UI"]
+visible = false
+offset_left = 180.0
+offset_top = 90.0
+offset_right = 620.0
+offset_bottom = 390.0
+
+[node name="ShopTitle" type="Label" parent="UI/ShopPanel"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 10.0
+offset_right = 420.0
+offset_bottom = 30.0
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 10
+text = "SHOP"
+horizontal_alignment = 1
+
+[node name="ShopInfo" type="Label" parent="UI/ShopPanel"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 40.0
+offset_right = 420.0
+offset_bottom = 220.0
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 8
+text = ""
+autowrap_mode = 2
+
+[node name="ShopHint" type="Label" parent="UI/ShopPanel"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 250.0
+offset_right = 420.0
+offset_bottom = 290.0
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 7
+text = "1-3: beli/pilih | E/Esc: tutup"
+horizontal_alignment = 1
+
+[node name="Cutscene" type="Panel" parent="UI"]
+visible = false
+offset_left = 60.0
+offset_top = 320.0
+offset_right = 740.0
+offset_bottom = 460.0
+
+[node name="Portrait" type="TextureRect" parent="UI/Cutscene"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 18.0
+offset_right = 76.0
+offset_bottom = 82.0
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Speaker" type="Label" parent="UI/Cutscene"]
+layout_mode = 0
+offset_left = 90.0
+offset_top = 10.0
+offset_right = 660.0
+offset_bottom = 28.0
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 9
+text = "Speaker"
+
+[node name="Text" type="Label" parent="UI/Cutscene"]
+layout_mode = 0
+offset_left = 90.0
+offset_top = 34.0
+offset_right = 660.0
+offset_bottom = 110.0
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 8
+text = ""
+autowrap_mode = 2
+
+[node name="Next" type="Label" parent="UI/Cutscene"]
+layout_mode = 0
+offset_left = 520.0
+offset_top = 112.0
+offset_right = 660.0
+offset_bottom = 130.0
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 7
+text = "E / Spasi: lanjut"
+horizontal_alignment = 2
+
+[node name="MiniMap" type="Panel" parent="UI"]
+offset_left = 640.0
+offset_top = 10.0
+offset_right = 790.0
+offset_bottom = 110.0
+
+[node name="MapLabel" type="Label" parent="UI/MiniMap"]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 4.0
+offset_right = 144.0
+offset_bottom = 100.0
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 6
+text = "MINIMAP"
+autowrap_mode = 2
+
+[node name="PausePanel" type="Panel" parent="UI"]
+visible = false
+offset_left = 260.0
+offset_top = 160.0
+offset_right = 540.0
+offset_bottom = 300.0
+
+[node name="PauseLabel" type="Label" parent="UI/PausePanel"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 260.0
+offset_bottom = 120.0
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 8
+text = "PAUSE\n\nEsc: lanjut\nR: restart\nM: mute"
+horizontal_alignment = 1
+
+[node name="QuestPanel" type="Panel" parent="UI"]
+visible = false
+offset_left = 180.0
+offset_top = 90.0
+offset_right = 620.0
+offset_bottom = 390.0
+
+[node name="QuestLabel" type="Label" parent="UI/QuestPanel"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 14.0
+offset_right = 424.0
+offset_bottom = 286.0
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 7
+text = "QUEST LOG"
+autowrap_mode = 2
+
+[node name="CreditsPanel" type="Panel" parent="UI"]
+visible = false
+offset_left = 140.0
+offset_top = 90.0
+offset_right = 660.0
+offset_bottom = 390.0
+
+[node name="CreditsLabel" type="Label" parent="UI/CreditsPanel"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 18.0
+offset_right = 500.0
+offset_bottom = 280.0
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 7
+text = "CREDITS"
+horizontal_alignment = 1
+autowrap_mode = 2

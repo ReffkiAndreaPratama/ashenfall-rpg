@@ -1,0 +1,233 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/title.gd" id="1_title"]
+[ext_resource type="FontFile" path="res://assets/ui/PixelRpgFont.ttf" id="2_font"]
+[ext_resource type="Texture2D" path="res://assets/kenney_tiny_dungeon/Tilemap/tilemap_packed.png" id="3_tile"]
+[ext_resource type="Texture2D" path="res://assets/kenney_tinytown/Tilemap/tilemap_packed.png" id="4_town"]
+[ext_resource type="Texture2D" path="res://assets/kenney_ui_rpg/PNG/panel_beige.png" id="5_panel"]
+
+[node name="Title" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_title")
+
+[node name="BG" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.05, 0.08, 1)
+
+[node name="ArtTown" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 380.0
+offset_top = 20.0
+offset_right = 860.0
+offset_bottom = 340.0
+texture = ExtResource("4_town")
+expand_mode = 1
+stretch_mode = 5
+modulate = Color(1, 1, 1, 0.30)
+
+[node name="ArtDungeon" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 500.0
+offset_top = 200.0
+offset_right = 860.0
+offset_bottom = 520.0
+texture = ExtResource("3_tile")
+expand_mode = 1
+stretch_mode = 5
+modulate = Color(1, 1, 1, 0.20)
+
+[node name="Overlay" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.38)
+
+[node name="Banner" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 30.0
+offset_right = 450.0
+offset_bottom = 165.0
+texture = ExtResource("5_panel")
+expand_mode = 1
+
+[node name="Name" type="Label" parent="."]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 46.0
+offset_right = 440.0
+offset_bottom = 112.0
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 36
+theme_override_colors/font_color = Color(0.16, 0.11, 0.07, 1)
+text = "ASHENFALL"
+
+[node name="Sub" type="Label" parent="."]
+layout_mode = 0
+offset_left = 62.0
+offset_top = 110.0
+offset_right = 440.0
+offset_bottom = 150.0
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(0.28, 0.2, 0.12, 1)
+text = "A Pixel Action RPG Adventure"
+
+[node name="MenuPanel" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 190.0
+offset_right = 360.0
+offset_bottom = 470.0
+texture = ExtResource("5_panel")
+expand_mode = 1
+
+[node name="Panel" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 68.0
+offset_top = 214.0
+offset_right = 332.0
+offset_bottom = 452.0
+theme_override_constants/separation = 8
+
+[node name="MenuTitle" type="Label" parent="Panel"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 9
+theme_override_colors/font_color = Color(0.2, 0.14, 0.1, 1)
+text = "MAIN MENU"
+
+[node name="Best" type="Label" parent="Panel"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 7
+theme_override_colors/font_color = Color(0.25, 0.18, 0.12, 1)
+text = "Best time: -"
+
+[node name="Continue" type="Button" parent="Panel"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 10
+text = "LANJUTKAN"
+
+[node name="Start" type="Button" parent="Panel"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 10
+text = "GAME BARU"
+
+[node name="SettingsBtn" type="Button" parent="Panel"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 10
+text = "PENGATURAN"
+
+[node name="ControlsBtn" type="Button" parent="Panel"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 10
+text = "KONTROL"
+
+[node name="Quit" type="Button" parent="Panel"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 10
+text = "KELUAR"
+
+[node name="Hint" type="Label" parent="Panel"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 6
+theme_override_colors/font_color = Color(0.25, 0.18, 0.12, 1)
+text = "Enter/Spasi: pilih | Esc: kembali"
+horizontal_alignment = 0
+
+[node name="SettingsPanel" type="TextureRect" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 390.0
+offset_top = 190.0
+offset_right = 760.0
+offset_bottom = 430.0
+texture = ExtResource("5_panel")
+expand_mode = 1
+
+[node name="SettingsBox" type="VBoxContainer" parent="SettingsPanel"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 20.0
+offset_right = 340.0
+offset_bottom = 220.0
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="SettingsPanel/SettingsBox"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 9
+theme_override_colors/font_color = Color(0.2,0.14,0.1,1)
+text = "PENGATURAN"
+
+[node name="MuteBtn" type="Button" parent="SettingsPanel/SettingsBox"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 9
+text = "Audio: ON"
+
+[node name="FullscreenBtn" type="Button" parent="SettingsPanel/SettingsBox"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 9
+text = "Fullscreen: OFF"
+
+[node name="BackBtn" type="Button" parent="SettingsPanel/SettingsBox"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 9
+text = "KEMBALI"
+
+[node name="Footer" type="Label" parent="."]
+layout_mode = 0
+offset_left = 390.0
+offset_top = 448.0
+offset_right = 790.0
+offset_bottom = 474.0
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 6
+theme_override_colors/font_color = Color(0.92, 0.92, 0.92, 0.8)
+text = "Aset publik CC0: Kenney Tiny Dungeon/Town/UI � Godot 4"
+horizontal_alignment = 2
+
+[node name="ControlsPanel" type="TextureRect" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 390.0
+offset_top = 90.0
+offset_right = 760.0
+offset_bottom = 360.0
+texture = ExtResource("5_panel")
+expand_mode = 1
+
+[node name="ControlsLabel" type="Label" parent="ControlsPanel"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 16.0
+offset_right = 340.0
+offset_bottom = 240.0
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 7
+theme_override_colors/font_color = Color(0.2,0.14,0.1,1)
+text = "KONTROL\n\nWASD / Arrow : Gerak\nSpasi / J : Serang\nShift : Dash\nK : Skill Area\nE : Interaksi / Shop (dekat Elder)\nI / Tab : Inventori / Jurnal\nH : Pakai Potion\nEsc : Pause\nF5 : Simpan\nR : Restart\n\nEsc untuk kembali"
+autowrap_mode = 2
