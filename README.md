@@ -2,7 +2,7 @@
 
 Game action RPG pixel 2D (top-down) dibuat dengan **Godot 4.7.2**.
 
-![Screenshot](screenshots/menu.png)
+![Screenshot](
 
 ## Fitur
 - Mulai dari **Desa**, lalu jelajah **Map Utama** (overworld) ke Hutan, Reruntuhan, Gua Kristal, Pantai, Castle Ruins, dan Dungeon.
